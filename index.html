@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy – MySailor</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+    h2 { margin-top: 2rem; }
+    h3 { margin-top: 1.5rem; font-size: 1.05rem; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <article>
+  <h1>Privacy policy – MySailor</h1>
+  <p>Last updated: 2026-12-20 (app version 0.61.0)</p>
+
+  <p>MySailor is an anchor alarm and navigation aid for boats, for Android. It has no user accounts, no advertising, no
+  analytics and no crash reporting. The developer runs no server that collects your data and sells nothing. This page
+  says exactly what happens to your data.</p>
+
+  <h2>What data we collect</h2>
+  <p>The developer receives no data from you. The app processes data on your phone:</p>
+  <ul>
+    <li><strong>Location (GPS and approximate network location).</strong> Used for the map, Anchor Watch, Sea Alert and
+      route recording. The watch and route recording run in the background as a service with a visible notification.</li>
+    <li><strong>Route tracks and watch history.</strong> Position, time and speed. Stored on the phone only (newest 50
+      routes, newest 30 watches).</li>
+    <li><strong>Emergency contacts.</strong> Up to two phone numbers that you type in. The app does not read your address
+      book.</li>
+    <li><strong>Other ships' AIS data</strong> (MMSI, name, position, speed). Received locally from the AIS Share app on
+      the same phone (UDP port on 127.0.0.1). Kept in memory only; never stored or uploaded.</li>
+    <li><strong>Settings, boat profile, offline maps, hazards and navigational warnings</strong> – in the app's private
+      storage.</li>
+  </ul>
+
+  <h2>How we use data and what leaves the phone</h2>
+  <p>Data is used only to run the app's features. The phone sends data out only in these cases:</p>
+
+  <h3>Weather forecast – Open-Meteo</h3>
+  <p>To show a 48-hour forecast (wind, current, sea level), the app sends the <strong>anchor's coordinates</strong> (on the
+  Set anchor screen: your current position) over HTTPS to <code>api.open-meteo.com</code> and
+  <code>marine-api.open-meteo.com</code>. This happens when you open the anchor or forecast screen, and in the background
+  during a watch every 1 or 3 hours (or only on request if you choose Pause). No account or identifier is sent.</p>
+
+  <h3>Map tiles – OpenFreeMap, OpenStreetMap, OpenSeaMap</h3>
+  <p>The map downloads tiles from <code>tiles.openfreemap.org</code>, <code>tile.openstreetmap.org</code> (raster map) and,
+  if you turn on seamarks, <code>tiles.openseamap.org</code>. Requests describe the map area you look at, not your GPS
+  position, but that area can show roughly where you are.</p>
+
+  <h3>Chart hazards – Overpass API (OpenStreetMap)</h3>
+  <p>Sea Alert downloads wrecks, rocks and restricted areas from <code>overpass-api.de</code> (or, if you choose so in
+  Settings, <code>overpass.kumi.systems</code> or <code>overpass.private.coffee</code>). Each request names a 0.5° map
+  tile, so <strong>the server can tell your area to about 30 NM</strong>. The exact boat or anchor position is not sent.</p>
+
+  <h3>Navigational warnings – maritime and hydrographic authorities</h3>
+  <p>Sea Alert downloads public navigational warnings. <strong>The requests do not contain your position</strong>; they ask
+  for the warning list of a sea area. Sources:</p>
+  <ul>
+    <li>Denmark (DMA, <code>niord.dma.dk</code>), Sweden (Sjöfartsverket, <code>navvarn.sjofartsverket.se</code>),
+      Poland (BHMW, <code>www.bhmw.gov.pl</code>), Germany (BSH, <code>www2.bsh.de</code>)</li>
+    <li>Estonia (<code>gis.transpordiamet.ee</code>), Lithuania (<code>hydro.eltsa.lt</code>),
+      United Kingdom (UKHO, <code>msi.admiralty.co.uk</code>)</li>
+    <li>France (PING, <code>services.ping-info-nautique.fr</code>), Spain (<code>radioavisos.salvamentomaritimo.es</code>,
+      <code>armada.defensa.gob.es</code>), Italy (<code>www.guardiacostiera.gov.it</code>)</li>
+    <li>Croatia (<code>www.hhi.hr</code>), Greece (<code>hnhs.gr</code>), USA (NGA, <code>msi.nga.mil</code>),
+      Colombia (<code>cioh.dimar.mil.co</code>)</li>
+    <li>SeaLagom (<code>www.sealagom.com</code>) – a third-party feed, used for NAVAREA XI and as a fallback when an
+      official source fails</li>
+  </ul>
+
+  <h3>Warning translation – Google ML Kit (optional, off by default)</h3>
+  <p>When on, the app translates warnings <strong>on the phone</strong>. Warning texts are not sent to any server. Google ML
+  Kit does download language models (with your consent) and may send its own technical diagnostics to Google – see the
+  <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</p>
+
+  <h3>Emergency text and call – to your own contacts only</h3>
+  <p>If you enter emergency contacts and the drag alarm stays unacknowledged for the delay you chose, the app texts up to
+  two numbers you entered (boat position with a map link, distance from the anchor, time) and then calls them. This goes
+  over the mobile network to those people only.</p>
+
+  <h3>Network data</h3>
+  <p>Every server listed above sees ordinary technical data such as your IP address, and a User-Agent header with the app
+  name and version. Their operators handle this data under their own privacy policies.</p>
+
+  <h2>Sharing with third parties</h2>
+  <p>The app contains no advertising, analytics (e.g. Firebase Analytics) or crash reporting (e.g. Crashlytics). It does not
+  sell data or share it for marketing. The only third parties are the providers described above: Open-Meteo, OpenFreeMap,
+  OpenStreetMap / Overpass, OpenSeaMap, the listed maritime authorities, SeaLagom, and Google (only with translation
+  on).</p>
+  <p>Backup is off (<code>allowBackup=false</code>), so app data is not copied to Google backup or to a new phone. Exporting
+  history or a route to a file is something only you do, to a place you choose.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Location</strong> – map, Anchor Watch, Sea Alert, route recording.</li>
+    <li><strong>Notifications, foreground service, exact alarms, full-screen alarm, vibration, wake lock, battery
+      optimisation exemption</strong> – so the alarm works on a locked phone.</li>
+    <li><strong>Internet and network state</strong> – maps, forecast, hazards, warnings.</li>
+    <li><strong>SMS and phone</strong> (send SMS, place calls, call state, hang up the app's own call) – only for the
+      emergency alert to your contacts. The app does not read your messages, call log or contacts, and never answers a
+      call.</li>
+  </ul>
+  <p>You can refuse the location, SMS and phone permissions. The related feature then stops working; the rest of the app
+  still works.</p>
+
+  <h2>Deleting data</h2>
+  <ul>
+    <li>Delete a single watch on the home screen, or all history in Settings → Clear all history.</li>
+    <li>Delete a route by pressing and holding it in the Route tab.</li>
+    <li>Delete all data in Android Settings → Apps → MySailor → Storage → Clear data, or by uninstalling the app.</li>
+  </ul>
+  <p>The developer stores none of your data, so there is nothing to delete on the developer's side. Data already sent to the
+  providers above, and texts already sent to your contacts, are outside the app's control.</p>
+
+  <h2>Children</h2>
+  <p>The app is not directed at children under 13.</p>
+
+  <h2>Changes</h2>
+  <p>If the app starts handling data differently, I will update this page and the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:KONTAKT_EMAIL">KONTAKT_EMAIL</a></p>
+  </article>
+</body>
+</html>
