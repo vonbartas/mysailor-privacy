@@ -14,7 +14,7 @@
 <body>
   <article>
   <h1>Privacy policy – MySailor</h1>
-  <p>Last updated: 2026-12-20</p>
+  <p>Last updated: 2026-12-27</p>
 
   <p>MySailor is an anchor alarm and navigation aid for boats, for Android. It has no user accounts, no advertising, no
   analytics and no crash reporting. The developer runs no server that collects your data and sells nothing. This page
@@ -25,14 +25,19 @@
   <ul>
     <li><strong>Location (GPS and approximate network location).</strong> Used for the map, Anchor Watch, Sea Alert and
       route recording. The watch and route recording run in the background as a service with a visible notification.</li>
-    <li><strong>Route tracks and watch history.</strong> Position, time and speed. Stored on the phone only (newest 50
-      routes, newest 30 watches).</li>
+    <li><strong>Route tracks and watch history.</strong> Position, time and speed. Stored on the phone only. Routes are kept
+      until you delete them; the newest 100 watches are kept.</li>
     <li><strong>Emergency contacts.</strong> Up to two phone numbers that you type in. The app does not read your address
       book.</li>
     <li><strong>Other ships' AIS data</strong> (MMSI, name, position, speed). Received locally from the AIS Share app on
       the same phone (UDP port on 127.0.0.1). Kept in memory only; never stored or uploaded.</li>
     <li><strong>Settings, boat profile, offline maps, hazards and navigational warnings</strong> – in the app's private
       storage.</li>
+    <li><strong>Checklists</strong> (names, items, ticks, reminder times and the notes you write in the built-in lists).
+      Stored on the phone only. A reminder shows the list's name in a notification, also on the lock screen if your phone
+      shows notifications there.</li>
+    <li><strong>Yacht name, call sign and MMSI</strong> that you type in VHF radio. Stored on the phone only, to fill in
+      the MAYDAY text.</li>
   </ul>
 
   <h2>How we use data and what leaves the phone</h2>
@@ -89,8 +94,10 @@
   sell data or share it for marketing. The only third parties are the providers described above: Open-Meteo, OpenFreeMap,
   OpenStreetMap / Overpass, OpenSeaMap, the listed maritime authorities, SeaLagom, and Google (only with translation
   on).</p>
-  <p>Backup is off (<code>allowBackup=false</code>), so app data is not copied to Google backup or to a new phone. Exporting
-  history or a route to a file is something only you do, to a place you choose.</p>
+  <p>Android backup is off (<code>allowBackup=false</code>), so app data is not copied to Google backup or to a new phone.
+  Exporting history or a route, or saving a backup file in Settings → Data (history, routes, checklists, notes, yacht
+  details and settings), is something only you do, to a place you choose. The backup file is not encrypted and leaves out
+  emergency contacts.</p>
 
   <h2>Permissions</h2>
   <ul>
@@ -101,6 +108,7 @@
     <li><strong>SMS and phone</strong> (send SMS, place calls, call state, hang up the app's own call) – only for the
       emergency alert to your contacts. The app does not read your messages, call log or contacts, and never answers a
       call.</li>
+    <li><strong>Start at boot</strong> – only to plan checklist reminders again after a restart.</li>
   </ul>
   <p>You can refuse the location, SMS and phone permissions. The related feature then stops working; the rest of the app
   still works.</p>
@@ -109,6 +117,7 @@
   <ul>
     <li>Delete a single watch on the home screen, or all history in Settings → Clear all history.</li>
     <li>Delete a route by pressing and holding it in the Route tab.</li>
+    <li>Delete your own checklists in Toolbox. In a built-in list, "Uncheck all" clears its ticks and notes.</li>
     <li>Delete all data in Android Settings → Apps → MySailor → Storage → Clear data, or by uninstalling the app.</li>
   </ul>
   <p>The developer stores none of your data, so there is nothing to delete on the developer's side. Data already sent to the
